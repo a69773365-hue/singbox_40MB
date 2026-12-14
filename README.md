@@ -1,4 +1,4 @@
-# sing-box 一键脚本
+# sing-box 一键脚本（singbox_40MB）
 
 一键安装 **VLESS-Reality + Hysteria2 + VMess-Argo**，基于 [sing-box](https://github.com/SagerNet/sing-box) 与 [cloudflared](https://github.com/cloudflare/cloudflared)。
 
@@ -14,7 +14,7 @@
 ## 安装
 
 ```bash
-PORT=12345 bash <(curl -Ls https://raw.githubusercontent.com/你的用户名/你的仓库/main/sing-box.sh)
+PORT=12345 bash <(curl -Ls https://raw.githubusercontent.com/a69773365-hue/singbox_40MB/main/sing-box.sh)
 ```
 
 把 `12345` 换成你要使用的端口，不填则随机。安装完成后会输出三条节点链接，并保存到 `/etc/sing-box/url.txt`。
@@ -35,12 +35,12 @@ PORT=12345 bash <(curl -Ls https://raw.githubusercontent.com/你的用户名/你
 示例：
 
 ```bash
-PORT=12345 SNI=www.example.com bash <(curl -Ls https://raw.githubusercontent.com/你的用户名/你的仓库/main/sing-box.sh)
+PORT=12345 SNI=www.example.com bash <(curl -Ls https://raw.githubusercontent.com/a69773365-hue/singbox_40MB/main/sing-box.sh)
 ```
 
 ## 管理命令
 
-以下命令都可以写成 `bash <(curl -Ls 脚本地址) 命令`。如果安装时已在本机保存脚本，也可以直接用 `sb 命令`。
+以下命令都可以写成 `bash <(curl -Ls https://raw.githubusercontent.com/a69773365-hue/singbox_40MB/main/sing-box.sh) 命令`。如果安装时已在本机保存脚本，也可以直接用 `sb 命令`。
 
 | 命令 | 作用 |
 | --- | --- |
@@ -55,7 +55,7 @@ PORT=12345 SNI=www.example.com bash <(curl -Ls https://raw.githubusercontent.com
 ### 切换固定隧道
 
 ```bash
-bash <(curl -Ls 脚本地址) argo
+bash <(curl -Ls https://raw.githubusercontent.com/a69773365-hue/singbox_40MB/main/sing-box.sh) argo
 ```
 
 按提示输入域名和密钥，密钥支持：
@@ -74,7 +74,7 @@ HTTP    localhost:8001
 ### 更换 SNI
 
 ```bash
-bash <(curl -Ls 脚本地址) SNI_change www.example.com
+bash <(curl -Ls https://raw.githubusercontent.com/a69773365-hue/singbox_40MB/main/sing-box.sh) SNI_change www.example.com
 ```
 
 会同时更新 vless 与 hy2，重新生成 hy2 证书并重启服务，请改用输出的新链接。
