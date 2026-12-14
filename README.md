@@ -9,7 +9,7 @@
 - Argo 默认使用临时隧道，可随时切换为固定隧道
 - vless 与 hy2 的 SNI 可一条命令更换
 - 使用 UPX 压缩，sing-box + cloudflared 合计目标 **不超过 40MB**
-- 支持 amd64 / arm64，自动创建 systemd 服务并开机自启
+- 自动检测系统与架构（amd64 / arm64 / armv7 / 386），自动创建 systemd 或 OpenRC 服务并开机自启
 
 ## 安装
 
@@ -96,6 +96,21 @@ systemctl status sing-box
 systemctl status argo
 journalctl -u sing-box -e
 ```
+
+## 系统与架构支持
+
+脚本会自动检测系统环境，并下载对应的程序：
+
+| 项目 | 支持情况 |
+| --- | --- |
+| 系统 | Linux（Debian / Ubuntu / CentOS / RHEL / Fedora / Alpine 等） |
+| 架构 | amd64（x86_64）、arm64（aarch64）、armv7、386，自动选择对应的 sing-box、cloudflared、UPX |
+| 包管理器 | apt / dnf / yum / apk，缺少的依赖自动安装 |
+| 服务管理 | systemd、OpenRC（Alpine），都没有时用 nohup 后台运行 |
+
+安装开始时会打印检测到的系统、架构和服务管理方式。
+
+> Alpine 默认没有 bash 和 curl，需要先执行 `apk add bash curl`。不支持 macOS、FreeBSD 和 Windows。
 
 ## 体积说明
 
