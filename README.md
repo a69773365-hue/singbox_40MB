@@ -8,6 +8,7 @@
 - vless 与 hy2 共用同一个端口号，默认 SNI 为 `www.maps.google.com`
 - Argo 默认使用临时隧道，可随时切换为固定隧道
 - vless 与 hy2 的 SNI 可一条命令更换
+- 默认 IPv4 优先：出站解析域名时优先使用 IPv4，没有 IPv4 时自动回落到 IPv6
 - 使用 UPX 压缩，sing-box + cloudflared 合计目标 **不超过 40MB**
 - 自动检测系统与架构（amd64 / arm64 / armv7 / 386），自动创建 systemd 或 OpenRC 服务并开机自启
 
@@ -30,6 +31,7 @@ PORT=12345 bash <(curl -Ls https://raw.githubusercontent.com/a69773365-hue/singb
 | `UUID` | 自定义 UUID | 自动生成 |
 | `ARGO_PORT` | Argo 本地回源端口 | `8001` |
 | `CFIP` | vmess-argo 节点的连接地址（优选域名 / IP） | `www.visa.com.sg` |
+| `IP_STRATEGY` | 出站解析域名的 IP 策略：`prefer_ipv4` / `prefer_ipv6` / `ipv4_only` / `ipv6_only` | `prefer_ipv4`（IPv4 优先） |
 | `SCRIPT_URL` | 本脚本的 raw 地址（用于保存 `sb` 命令） | 脚本内置占位地址 |
 
 示例：
